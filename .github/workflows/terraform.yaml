@@ -18,9 +18,16 @@ concurrency:
 
 jobs:
   terraform:
+    # `terraform plan` executes the PR's HCL with AWS credentials, so only plan
+    # PRs opened by the owner from this repo (never forks or other authors).
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.user.login == 'stephanebruckert')
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      id-token: write
       pull-requests: write
     defaults:
       run:
@@ -32,8 +39,8 @@ jobs:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          # PRs get the read-only plan role; main gets the apply role.
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ github.event_name == 'pull_request' && 'gha-terraform-plan' || 'gha-terraform-apply' }}
           aws-region: eu-central-1
 
       - name: Setup Terraform
