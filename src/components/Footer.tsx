@@ -89,7 +89,7 @@ const Footer = () => {
                   </svg>
               </a>
             </div>
-            <div className="flex gap-4 text-sm">
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
               <Link
                 to="/guides"
                 className="text-gray-400 hover:text-discord-blurple/80 transition-colors"
@@ -108,6 +108,17 @@ const Footer = () => {
               >
                 Privacy Policy
               </Link>
+              <span className="text-gray-500 whitespace-nowrap">
+                Also by us:{" "}
+                <a
+                  href="https://2hours.gg/?utm_source=speedrun.watch&utm_medium=footer"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-gray-400 hover:text-discord-blurple/80 transition-colors"
+                >
+                  2hours.gg
+                </a>
+              </span>
             </div>
           </div>
           <p className="text-base text-gray-500 flex items-center mt-4 md:mt-0">

@@ -14,6 +14,7 @@ import Guides from "./pages/Guides";
 import GuideRunnerRole from "./pages/GuideRunnerRole";
 import GuidePersonalFeed from "./pages/GuidePersonalFeed";
 import GuideCommands from "./pages/GuideCommands";
+import GuideCoopRuns from "./pages/GuideCoopRuns";
 import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
@@ -39,6 +40,7 @@ const App = () => (
           <Route path="/guides/runner-role" element={<GuideRunnerRole />} />
           <Route path="/guides/personal-feed" element={<GuidePersonalFeed />} />
           <Route path="/guides/commands" element={<GuideCommands />} />
+          <Route path="/guides/coop-runs" element={<GuideCoopRuns />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

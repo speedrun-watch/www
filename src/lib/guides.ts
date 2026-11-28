@@ -1,4 +1,4 @@
-import { ShieldCheck, Radio, Terminal, type LucideIcon } from "lucide-react";
+import { ShieldCheck, Radio, Terminal, Users, type LucideIcon } from "lucide-react";
 
 // Single source of truth for the guide cards. Consumed by the /guides index
 // page and the guides section on the landing page, so both stay in sync when a
@@ -32,5 +32,12 @@ export const GUIDES: GuideMeta[] = [
     blurb:
       "Look up runs with /run-search, check what a channel tracks with /mapping, and get help with /help. They work right away, no setup.",
     Icon: Terminal,
+  },
+  {
+    slug: "coop-runs",
+    title: "Co-op speedruns",
+    blurb:
+      "Post co-op runs from games like Left 4 Dead 2 and Sven Co-op, with every runner named and only the co-op categories.",
+    Icon: Users,
   },
 ];
