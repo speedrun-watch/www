@@ -16,7 +16,11 @@ import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { PUBLIC_ROUTES } from "./public-routes.mjs";
 
-const ROUTES = PUBLIC_ROUTES.map((r) => r.path);
+// "/" goes last: its output overwrites dist/index.html, which `vite preview`
+// also serves as the shell for every other route. Rendering it first would
+// bake the homepage's <title>/description into every later page, next to the
+// page's own tags.
+const ROUTES = PUBLIC_ROUTES.map((r) => r.path).sort((a, b) => (a === "/") - (b === "/"));
 const PORT = 4173;
 const OUT_DIR = path.resolve("dist");
 

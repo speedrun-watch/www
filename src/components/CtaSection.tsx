@@ -15,7 +15,11 @@ const CtaSection = () => {
 
   useEffect(() => {
     api.get("/api/stats")
-      .then(res => setStats(res.data))
+      // Only keep a well-formed response: a bad body (e.g. an HTML error page)
+      // would otherwise crash the whole homepage on totalEmbedsSent.toLocaleString().
+      .then(res => {
+        if (typeof res.data?.totalEmbedsSent === "number") setStats(res.data);
+      })
       .catch(err => console.error("Error fetching stats:", err));
   }, []);
 
