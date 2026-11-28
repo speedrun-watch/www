@@ -6,8 +6,10 @@ import path from "node:path";
 import { PUBLIC_ROUTES, SITE_ORIGIN } from "./public-routes.mjs";
 
 const urls = PUBLIC_ROUTES.map(
-  ({ path: p, priority }) =>
-    `  <url>\n    <loc>${SITE_ORIGIN}${p}</loc>\n    <priority>${priority.toFixed(1)}</priority>\n  </url>`,
+  ({ path: p, priority, lastmod }) =>
+    `  <url>\n    <loc>${SITE_ORIGIN}${p}</loc>\n` +
+    (lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : "") +
+    `    <priority>${priority.toFixed(1)}</priority>\n  </url>`,
 ).join("\n");
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
