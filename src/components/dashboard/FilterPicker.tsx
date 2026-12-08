@@ -1,10 +1,10 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { Loader2, ChevronRight, AlertTriangle, HelpCircle, X, Plus } from "lucide-react";
+import { Loader2, ChevronDown, ChevronRight, AlertTriangle, HelpCircle, X, Plus } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runMatchesFilter, mapSrcRunToSample, type SrcRunSample } from "@/lib/runFilter";
 import type { Game, GameCategory, SubcategoryVariable, GamePlatform } from "@/types/dashboard";
-import { toggleId, groupLevelVariables } from "./filterHelpers";
+import { toggleId, groupLevelVariables, type LevelVariableGroup } from "./filterHelpers";
 import { RunnerFilterSection } from "./RunnerFilterSection";
 
 // --- Live "how many runs match this filter?" sample -------------------------
