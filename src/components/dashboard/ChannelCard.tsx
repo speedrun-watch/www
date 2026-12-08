@@ -26,6 +26,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import GameSearch from "./GameSearch";
 import RunnerFeedSection from "./RunnerFeedSection";
 import FilterPicker from "./FilterPicker";
+import { ChannelAccessNotice, ChannelAccessChip } from "./ChannelAccessWarning";
 import type { DiscordChannel, Game, GameCategory, SubcategoryVariable, GamePlatform } from "@/types/dashboard";
 
 export interface ChannelCardProps {
@@ -91,7 +92,9 @@ const ChannelCard = ({
   onUpdateCustomMessage,
   getCurrentNotificationSetting,
   getFilterLabel,
-}: ChannelCardProps) => (
+}: ChannelCardProps) => {
+  const hasGames = !!channel.games && channel.games.length > 0;
+  return (
     <div className="bg-discord-dark rounded-lg p-4">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-lg font-medium flex items-center">
@@ -111,6 +114,7 @@ const ChannelCard = ({
               </TooltipContent>
             </Tooltip>
           )}
+          {!hasGames && <ChannelAccessChip access={channel.botAccess} />}
         </h3>
         {activeChannelId !== channel.id && (
           <Button
@@ -124,6 +128,8 @@ const ChannelCard = ({
           </Button>
         )}
       </div>
+
+      {hasGames && <ChannelAccessNotice access={channel.botAccess} />}
 
       {activeChannelId === channel.id && (
         <GameSearch
@@ -262,6 +268,7 @@ const ChannelCard = ({
         </div>
       )}
     </div>
-);
+  );
+};
 
 export default ChannelCard;

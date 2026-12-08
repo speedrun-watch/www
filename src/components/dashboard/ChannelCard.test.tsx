@@ -46,4 +46,25 @@ describe("ChannelCard", () => {
     await userEvent.click(unlink!);
     expect(props.onUnlinkGame).toHaveBeenCalledWith("c1", "gm1");
   });
+
+  const blocked = { canPost: false, missing: ["SEND_MESSAGES"], botRoleName: "speedrun.watch" };
+
+  it("shows the notice (not the chip) on a linked channel the bot can't post in, and keeps Link Game enabled", () => {
+    renderCard(cardProps({ games: [{ id: "gm1", gameName: "Celeste" }] as never, botAccess: blocked }));
+    expect(screen.getByRole("alert").textContent).toContain("Send Messages");
+    expect(screen.queryByLabelText(/can't post here/)).toBeNull();
+    expect((screen.getByRole("button", { name: /link game/i }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it("shows the chip (not the notice) on an unlinked channel the bot can't post in", () => {
+    renderCard(cardProps({ botAccess: blocked }));
+    expect(screen.getByLabelText(/can't post here/)).toBeTruthy();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("shows no warning when access is unknown (older API / lookup failed)", () => {
+    renderCard(cardProps({ games: [{ id: "gm1", gameName: "Celeste" }] as never }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByLabelText(/can't post here/)).toBeNull();
+  });
 });

@@ -74,6 +74,13 @@ export interface Game {
   };
 }
 
+/** Whether the bot can post in a channel, computed by the API (absent if unknown). */
+export interface BotChannelAccess {
+  canPost: boolean;
+  missing: string[];
+  botRoleName: string | null;
+}
+
 export interface DiscordChannel {
   id: string;
   type: number;
@@ -84,6 +91,7 @@ export interface DiscordChannel {
   position: number;
   permission_overwrites: unknown[];
   games?: Game[];
+  botAccess?: BotChannelAccess;
   last_message_id?: string | null;
   rate_limit_per_user?: number;
   topic?: string | null;
