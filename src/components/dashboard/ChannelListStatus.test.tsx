@@ -26,6 +26,13 @@ describe("ChannelListStatus", () => {
     expect(screen.getByText(/Manage Channels permission/i)).toBeTruthy();
   });
 
+  it("offers to re-add the bot (no Try again) when it was removed from the server (410)", () => {
+    render(<ChannelListStatus isFetchingChannels={false} channelFetchStatus={410} onRetry={() => {}} />);
+    expect(screen.getByText(/no longer in this server/i)).toBeTruthy();
+    expect(screen.getByRole("link", { name: /add the bot back/i }).getAttribute("href")).toContain("oauth2/authorize");
+    expect(screen.queryByRole("button", { name: /try again/i })).toBeNull();
+  });
+
   it("falls back to the bot-install hint for other/unknown statuses", () => {
     render(<ChannelListStatus isFetchingChannels={false} channelFetchStatus={null} onRetry={() => {}} />);
     expect(screen.getByText(/bot still installed/i)).toBeTruthy();
