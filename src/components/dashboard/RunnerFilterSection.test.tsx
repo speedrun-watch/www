@@ -3,7 +3,7 @@ import { useState } from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { RunnerFilterSection } from "./ChannelList";
+import { RunnerFilterSection } from "./RunnerFilterSection";
 
 // Mock the app's axios instance. Search returns two users; the by-id resolve
 // echoes a deterministic name so chip labels are assertable on reload.
