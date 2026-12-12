@@ -6,7 +6,8 @@ import {
   Settings,
   Loader2,
 } from "lucide-react";
-import type { DiscordGuild, Guilds } from "@/types/dashboard";
+import type { Guilds } from "@/types/dashboard";
+import GuildIcon from "./GuildIcon";
 
 interface GuildSelectorProps {
   activeGuildCategory: string;
@@ -16,11 +17,6 @@ interface GuildSelectorProps {
   selectedGuildId?: string;
   onSelectGuild: (guildId: string) => void;
 }
-
-const getGuildIconUrl = (guild: DiscordGuild) => {
-  if (!guild.icon) return null;
-  return `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png`;
-};
 
 const GuildSelector = ({
   activeGuildCategory,
@@ -76,17 +72,7 @@ const GuildSelector = ({
           {displayedGuilds.map(guild => (
             <div key={guild.id} className="bg-discord-dark rounded-lg p-4 hover:bg-discord-dark/80 transition-colors">
               <div className="flex items-center space-x-3">
-                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-discord-blurple/20 flex items-center justify-center">
-                  {guild.icon ? (
-                    <img
-                      src={getGuildIconUrl(guild)!}
-                      alt={guild.name}
-                      className="w-full h-full rounded-full"
-                    />
-                  ) : (
-                    <span className="text-2xl">{guild.name.charAt(0)}</span>
-                  )}
-                </div>
+                <GuildIcon guild={guild} />
                 <div className="flex-1 min-w-0">
                   <h3 className="text-white font-medium truncate">{guild.name}</h3>
                 </div>
