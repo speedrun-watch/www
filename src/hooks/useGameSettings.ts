@@ -32,7 +32,7 @@ export function useGameSettings(
   setChannels: React.Dispatch<React.SetStateAction<DiscordChannel[]>>,
   channels: DiscordChannel[],
 ) {
-  const saveTimersRef = useRef<Record<string, NodeJS.Timeout>>({});
+  const saveTimersRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const pendingValuesRef = useRef<Record<string, GameSettingsValues>>({});
   const lastConfirmedRef = useRef<Record<string, GameSettingsValues>>({});
   const inFlightRef = useRef<Set<string>>(new Set());
