@@ -61,7 +61,7 @@ const Dashboard = () => {
   const [isFetchingCategories, setIsFetchingCategories] = useState<string | null>(null);
   const [flagsEnabled, setFlagsEnabled] = useState<boolean>(true);
   const [isUpdatingFlags, setIsUpdatingFlags] = useState(false);
-  const searchTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const searchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const selectedGuildIdRef = useRef(selectedGuildId);
   selectedGuildIdRef.current = selectedGuildId;
 

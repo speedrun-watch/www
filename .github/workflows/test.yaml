@@ -22,5 +22,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Vite strips types without checking them, so a missing import only
+      # surfaces at runtime (a lost ChevronDown import blanked the dashboard).
+      - name: Type-check
+        run: npm run typecheck
+
       - name: Run tests
         run: npm test
